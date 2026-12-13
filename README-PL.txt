@@ -1,0 +1,64 @@
+GAZIKCLIENT — PROJEKT LAUNCHERA
+
+Projekt Electron dla Minecraft Java 1.21.4 + Fabric. Interfejs Black / Red,
+domyslnie 4 GB RAM, logowanie Microsoft oraz profil offline (tylko serwery
+zezwalajace na tryb offline).
+
+BUDOWANIE EXE PRZEZ GITHUB
+Zobacz plik JAK_ZROBIC_EXE_PRZEZ_GITHUB.txt. W projekcie znajduje sie workflow
+.github/workflows/build-windows.yml, ktory buduje EXE na Windows GitHub Actions
+i publikuje je jako artifact do pobrania w zakladce Actions.
+
+LOKALNIE (opcjonalnie)
+Wymagany Node.js LTS. Uruchom ZBUDUJ_EXE.bat. Wyniki trafiaja do folderu release.
+
+Uwaga: projekt nie jest powiazany z Mojang ani Microsoft. Nie zawiera plikow gry.
+Logowanie offline nie omija autoryzacji serwerow premium.
+
+GAZIKCLIENT 2.0.0 — NOWE FUNKCJE
+
+AUTOMATYCZNA JAVA:
+- Przy pierwszym uruchomieniu launcher sprawdza odpowiednią wersję Javy.
+- Minecraft 1.21.4 używa Java 21; starsze wersje wybierają Java 17 lub 8.
+- Jeśli odpowiedniej Javy nie ma, GazikClient pobiera prywatne środowisko Eclipse Temurin do katalogu danych launchera.
+- Automatyczne pobieranie środowiska jest obecnie przygotowane dla Windows 64-bit. Wymaga internetu przy pierwszym pobraniu.
+
+MODRINTH:
+- Nowa zakładka Modrinth pozwala wyszukiwać i pobierać mody, pluginy serwerowe, resource packi, shadery i datapacki.
+- Mody są filtrowane po wybranej wersji Minecrafta i loaderze.
+- Resource packi trafiają do resourcepacks, shadery do shaderpacks.
+- Pluginy trafiają do server-files/plugins — to pliki dla własnego serwera Paper/Spigot/Purpur, nie do klienta Minecraft.
+- Datapacki trafiają do server-files/datapacks. Aby użyć ich w świecie, skopiuj ZIP do folderu datapacks konkretnego świata.
+- Pobieranie odbywa się z publicznego API Modrinth. Launcher nie hostuje tych plików.
+
+BUDOWANIE:
+- W repozytorium GitHub plik workflow musi być pod ścieżką .github/workflows/build-windows.yml.
+- Workflow uruchamia npm install oraz npm run dist:win -- --publish never.
+- Gotowe pliki EXE są udostępniane jako artifact GazikClient-Windows w Actions.
+- Wymagany Node.js 22 na runnerze GitHub Actions.
+
+WAŻNE:
+- To nie jest oficjalny produkt Mojang, Microsoft ani Modrinth.
+- Logowanie Microsoft wymaga posiadania Minecraft Java Edition.
+- Profile offline działają tylko na serwerach dopuszczających tryb offline.
+
+
+
+GAZIKCLIENT 2.3.1 — POPRAWKI
+- PRAWY SHIFT otwiera teraz od razu panel HUD; nie trzeba wybierać osobnej opcji edytora.
+- Elementy HUD można przeciągać myszką bezpośrednio po otwarciu panelu.
+- W panelu można włączać/wyłączać FPS, koordynaty, Keystrokes, Ping, Armor Status,
+  Low Fire i Low Shield.
+- Poprawiono hook Low Fire: blokuje właściwy renderFireOverlay z InGameOverlayRenderer
+  w Minecraft 1.21.4.
+- Poprawiono skalowanie tarczy w pierwszej osobie.
+- Ustawienia i pozycje HUD są zapisywane w config/gazikclient.json.
+
+Budowanie:
+- Otwórz repozytorium w GitHub.
+- Wgraj zawartość ZIP, zachowując folder .github/workflows.
+- Uruchom Actions -> Build GazikClient for Windows / Fabric mod.
+- Pobierz artifact po zielonym zakończeniu workflow.
+
+Uwaga: w tym środowisku nie ma Gradle/JDK 21 do uruchomienia kompilacji, dlatego
+poprawki są przygotowane w źródłach, ale wymagają kompilacji przez GitHub Actions.
